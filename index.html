@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implementación Metadryve - Guía Completa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="max-w-6xl mx-auto p-4 sm:p-8">
+        
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="inline-block bg-white rounded-2xl shadow-lg p-8 mb-6">
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">
+                    Guía de Implementación
+                </h1>
+                <div class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                    METADRYVE
+                </div>
+            </div>
+            <p class="text-lg text-gray-700 max-w-2xl mx-auto">
+                Bienvenido al proceso de implementación. Sigue esta guía para configurar tu sistema de manera rápida y eficiente.
+            </p>
+        </div>
+
+        <!-- Proceso Visual -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-2xl font-bold mb-6 text-center">¿Cómo funciona?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3 font-bold text-lg">1</div>
+                    <h3 class="font-semibold mb-1">Selecciona tu giro</h3>
+                    <p class="text-sm text-gray-600">Elige el tipo de negocio que mejor describe tu empresa</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3 font-bold text-lg">2</div>
+                    <h3 class="font-semibold mb-1">Completa el formulario</h3>
+                    <p class="text-sm text-gray-600">Llena la información general de tu empresa</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3 font-bold text-lg">3</div>
+                    <h3 class="font-semibold mb-1">Descarga plantillas</h3>
+                    <p class="text-sm text-gray-600">Si aplica, descarga y completa los archivos Excel</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3 font-bold text-lg">4</div>
+                    <h3 class="font-semibold mb-1">Envía todo</h3>
+                    <p class="text-sm text-gray-600">Sube los archivos y espera confirmación</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selector de Giro -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-2xl font-bold mb-6">1. Selecciona tu tipo de negocio</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Alimentos -->
+                <div class="giro-card cursor-pointer border-2 border-gray-200 rounded-xl p-6 transition-all hover:shadow-lg hover:border-gray-300" 
+                     onclick="selectGiro('alimentos')">
+                    <div class="bg-orange-500 w-16 h-16 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Alimentos y Restaurantes</h3>
+                    <p class="text-gray-600 text-sm mb-4">Restaurantes, cafeterías, bares, food trucks</p>
+                    <div class="flex items-center gap-4 text-sm text-gray-500">
+                        <span>⏱️ 45-60 min</span>
+                        <span>📄 4 archivos</span>
+                    </div>
+                </div>
+
+                <!-- Productos -->
+                <div class="giro-card cursor-pointer border-2 border-gray-200 rounded-xl p-6 transition-all hover:shadow-lg hover:border-gray-300" 
+                     onclick="selectGiro('productos')">
+                    <div class="bg-blue-500 w-16 h-16 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Productos y Retail</h3>
+                    <p class="text-gray-600 text-sm mb-4">Tiendas, boutiques, distribuidoras</p>
+                    <div class="flex items-center gap-4 text-sm text-gray-500">
+                        <span>⏱️ 30-45 min</span>
+                        <span>📄 2 archivos</span>
+                    </div>
+                </div>
+
+                <!-- Servicios -->
+                <div class="giro-card cursor-pointer border-2 border-gray-200 rounded-xl p-6 transition-all hover:shadow-lg hover:border-gray-300" 
+                     onclick="selectGiro('servicios')">
+                    <div class="bg-green-500 w-16 h-16 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Servicios</h3>
+                    <p class="text-gray-600 text-sm mb-4">Consultorios, spa, gimnasios, talleres</p>
+                    <div class="flex items-center gap-4 text-sm text-gray-500">
+                        <span>⏱️ 20-30 min</span>
+                        <span>📄 0 archivos</span>
+                    </div>
+                </div>
+
+                <!-- Inmobiliaria -->
+                <div class="giro-card cursor-pointer border-2 border-gray-200 rounded-xl p-6 transition-all hover:shadow-lg hover:border-gray-300" 
+                     onclick="selectGiro('inmobiliaria')">
+                    <div class="bg-purple-500 w-16 h-16 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Inmobiliaria</h3>
+                    <p class="text-gray-600 text-sm mb-4">Agencias inmobiliarias, desarrolladores</p>
+                    <div class="flex items-center gap-4 text-sm text-gray-500">
+                        <span>⏱️ 25-35 min</span>
+                        <span>📄 0 archivos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detalles por Giro (Hidden inicialmente) -->
+        <div id="giro-detalles" class="hidden bg-white rounded-2xl shadow-lg p-8 mb-8 animate-fadeIn">
+            <div class="flex items-center gap-3 mb-6">
+                <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <h2 id="giro-titulo" class="text-2xl font-bold"></h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Requisitos -->
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded">
+                    <h3 class="font-semibold mb-3 text-lg">Lo que necesitarás preparar:</h3>
+                    <ul id="requisitos-lista" class="space-y-2"></ul>
+                </div>
+
+                <!-- Plantillas (si aplica) -->
+                <div id="plantillas-section" class="hidden bg-purple-50 border-l-4 border-purple-500 p-6 rounded">
+                    <h3 class="font-semibold mb-3 text-lg">Plantillas Excel requeridas:</h3>
+                    <div id="plantillas-lista" class="space-y-3"></div>
+                </div>
+
+                <!-- Botón Principal -->
+                <div class="text-center pt-4">
+                    <a id="btn-formulario" href="#" target="_blank" 
+                       class="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white px-10 py-5 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all transform hover:scale-105">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                        <span id="btn-texto">Ir al Formulario</span>
+                    </a>
+                    <p id="tiempo-estimado" class="text-sm text-gray-500 mt-4"></p>
+                    <p class="text-xs text-gray-400 mt-2">💾 El formulario guarda tu progreso automáticamente</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips -->
+        <div class="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-2xl shadow-lg p-8 mb-8 border-2 border-yellow-200">
+            <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                💡 Antes de comenzar
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="flex items-start gap-3">
+                    <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-gray-800">Ten tu información lista</p>
+                        <p class="text-sm text-gray-600">Logo, colores, datos de contacto, lista de productos/servicios</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-gray-800">Reserva tiempo suficiente</p>
+                        <p class="text-sm text-gray-600">Puedes pausar y continuar después, tu progreso se guarda</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-gray-800">Sé detallado</p>
+                        <p class="text-sm text-gray-600">Más información = mejor configuración de tu sistema</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <div>
+                        <p class="font-semibold text-gray-800">Revisa antes de enviar</p>
+                        <p class="text-sm text-gray-600">Verifica que toda la información esté completa y correcta</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Soporte -->
+        <div class="bg-gradient-to-r from-gray-800 to-gray-900 rounded-2xl shadow-lg p-8 text-white text-center">
+            <h3 class="text-2xl font-bold mb-3">¿Necesitas ayuda?</h3>
+            <p class="mb-6 text-gray-300">Nuestro equipo está listo para asistirte en cada paso del proceso</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="mailto:soporte@metadryve.com" 
+                   class="flex items-center gap-2 bg-white text-gray-800 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all shadow-md">
+                    📧 Contactar Soporte
+                </a>
+                <a href="tel:+52999XXXXXXX" 
+                   class="flex items-center gap-2 border-2 border-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-gray-800 transition-all">
+                    📱 Llamar Ahora
+                </a>
+            </div>
+            <p class="text-sm text-gray-400 mt-4">
+                📧 soporte@metadryve.com | 📱 +52 999 XXX XXXX
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // 🔧 CONFIGURACIÓN - CAMBIA ESTOS LINKS POR LOS TUYOS
+        const configuracion = {
+            alimentos: {
+                nombre: 'Alimentos y Restaurantes',
+                tiempo: '45-60 min',
+                formLink: 'https://docs.google.com/forms/d/e/1FAIpQLSe9HvTLCX9ZSU2cdqwJ_cLIutjTvhitHDgKC48AUhMQ-KyFtA/viewform?usp=header', // 👈 CAMBIAR
+                requisitos: [
+                    'Información general de tu restaurante (nombre, ubicación, contacto)',
+                    'Logo y colores de tu marca',
+                    'Lista completa de platillos con precios',
+                    'Configuración de servicios (para llevar, domicilio, comer aquí)',
+                    'Horarios de operación',
+                    'Información de extras e ingredientes (si aplica)'
+                ],
+                plantillas: [
+                    { nombre: 'Plantilla de Artículos', link: 'https://drive.google.com/LINK1', obligatorio: true },
+                    { nombre: 'Plantilla de Insumos', link: 'https://drive.google.com/LINK2', obligatorio: false, cuando: 'Si tienes combos' },
+                    { nombre: 'Plantilla de Extras', link: 'https://drive.google.com/LINK3', obligatorio: false, cuando: 'Si tienes extras' },
+                    { nombre: 'Plantilla de Ingredientes', link: 'https://drive.google.com/LINK4', obligatorio: false, cuando: 'Si cliente elige ingredientes' }
+                ]
+            },
+            productos: {
+                nombre: 'Productos y Retail',
+                tiempo: '30-45 min',
+                formLink: 'https://forms.gle/TU_LINK_PRODUCTOS', // 👈 CAMBIAR
+                requisitos: [
+                    'Información general de tu tienda',
+                    'Logo y colores institucionales',
+                    'Catálogo completo de productos con precios',
+                    'Configuración de servicio a domicilio (si aplica)',
+                    'Horarios de venta',
+                    'Control de inventario (plan empresa)'
+                ],
+                plantillas: [
+                    { nombre: 'Plantilla de Artículos', link: 'https://drive.google.com/LINK5', obligatorio: true },
+                    { nombre: 'Plantilla de Inventario', link: 'https://drive.google.com/LINK6', obligatorio: false, cuando: 'Solo plan Empresa' }
+                ]
+            },
+            servicios: {
+                nombre: 'Servicios',
+                tiempo: '20-30 min',
+                formLink: 'https://forms.gle/TU_LINK_SERVICIOS', // 👈 CAMBIAR
+                requisitos: [
+                    'Información general de tu negocio',
+                    'Logo y colores institucionales',
+                    'Descripción detallada de servicios que ofreces',
+                    'Configuración de IA (saludo, preguntas frecuentes)',
+                    'Horarios de atención y duración de citas',
+                    'Material multimedia (fotos, PDFs, videos)'
+                ],
+                plantillas: []
+            },
+            inmobiliaria: {
+                nombre: 'Inmobiliaria',
+                tiempo: '25-35 min',
+                formLink: 'https://forms.gle/TU_LINK_INMOBILIARIA', // 👈 CAMBIAR
+                requisitos: [
+                    'Información general de tu agencia',
+                    'Logo y colores institucionales',
+                    'Catálogo de propiedades disponibles',
+                    'Configuración de IA inmobiliaria',
+                    'Horarios para visitas a propiedades',
+                    'Material multimedia de propiedades',
+                    'Lista de habitaciones para escaneo RA (opcional)'
+                ],
+                plantillas: []
+            }
+        };
+
+        function selectGiro(giro) {
+            const config = configuracion[giro];
+            const detalles = document.getElementById('giro-detalles');
+            
+            // Mostrar sección de detalles
+            detalles.classList.remove('hidden');
+            detalles.scrollIntoView({ behavior: 'smooth' });
+            
+            // Actualizar título
+            document.getElementById('giro-titulo').textContent = 
+                `Perfecto, configuraremos tu sistema para ${config.nombre}`;
+            
+            // Actualizar requisitos
+            const requisitosList = document.getElementById('requisitos-lista');
+            requisitosList.innerHTML = config.requisitos.map(req => 
+                `<li class="flex items-start gap-2">
+                    <span class="text-green-500 flex-shrink-0 mt-1">✓</span>
+                    <span class="text-gray-700">${req}</span>
+                </li>`
+            ).join('');
+            
+            // Actualizar plantillas
+            const plantillasSection = document.getElementById('plantillas-section');
+            if (config.plantillas.length > 0) {
+                plantillasSection.classList.remove('hidden');
+                const plantillasList = document.getElementById('plantillas-lista');
+                plantillasList.innerHTML = config.plantillas.map(p => 
+                    `<div class="flex items-center justify-between bg-white p-3 rounded-lg">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                            <div>
+                                <p class="font-medium text-gray-800">
+                                    ${p.nombre}
+                                    ${p.obligatorio ? '<span class="text-red-500 ml-2">*</span>' : ''}
+                                </p>
+                                ${p.cuando ? `<p class="text-xs text-gray-500">${p.cuando}</p>` : ''}
+                            </div>
+                        </div>
+                        <a href="${p.link}" target="_blank" 
+                           class="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all text-sm">
+                            ⬇️ Descargar
+                        </a>
+                    </div>`
+                ).join('');
+            } else {
+                plantillasSection.classList.add('hidden');
+            }
+            
+            // Actualizar botón y tiempo
+            document.getElementById('btn-formulario').href = config.formLink;
+            document.getElementById('btn-texto').textContent = `Ir al Formulario de ${config.nombre}`;
+            document.getElementById('tiempo-estimado').innerHTML = 
+                `⏱️ Tiempo estimado: ${config.tiempo}`;
+            
+            // Highlight del giro seleccionado
+            document.querySelectorAll('.giro-card').forEach(card => {
+                card.classList.remove('border-blue-500', 'bg-blue-50', 'shadow-md');
+                card.classList.add('border-gray-200');
+            });
+            event.currentTarget.classList.remove('border-gray-200');
+            event.currentTarget.classList.add('border-blue-500', 'bg-blue-50', 'shadow-md');
+        }
+    </script>
+</body>
+</html>
